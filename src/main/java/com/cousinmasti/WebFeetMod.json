@@ -1,0 +1,20 @@
+package com.cousinmasti;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.block.Blocks;
+import net.minecraft.util.math.BlockPos;
+
+public class WebFeetMod implements ModInitializer {
+    @Override
+    public void onInitialize() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            server.getPlayerManager().getPlayerList().forEach(player -> {
+                if (player.isSpectator() || player.isCreative() || player.isDead()) return;
+                BlockPos feetPos = player.getBlockPos().down();
+                if (player.getServerWorld().getBlockState(feetPos).isAir()) {
+                    player.getServerWorld().setBlockState(feetPos, Blocks.COBWEB.getDefaultState());
+                }
+            });
+        });
+    }
+}
